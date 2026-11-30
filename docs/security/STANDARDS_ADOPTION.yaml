@@ -1,0 +1,60 @@
+# Record that the applicable mapa-security-standards 2.0.0 controls are in
+# place for this public static site. Non-applicable rows are from the file
+# list on origin/main 756094c87c945a375bc9318e7c04aa5e396ccd9d.
+
+schema_version: 1
+adopted_version: 2.0.0
+source_commit: 223172475cdc6e93263ba077a153b2ea113be681
+adopted_on: 2026-11-30
+repository_kind: public_static_html
+base_commit_sha: 756094c87c945a375bc9318e7c04aa5e396ccd9d
+intellectual_property_class: public
+intellectual_property_record: .agents/security-profile.md
+
+distribution_controls:
+  flutter_native_obfuscation: not_applicable
+  split_debug_info: not_applicable
+  android_minify: not_applicable
+  android_debuggable: not_applicable
+  play_store_policy: not_applicable
+  release_build: not_applicable
+  dependency_lockfile: not_applicable
+  github_actions_sha_pins: not_applicable
+  container_digest_pins: not_applicable
+
+not_applicable_evidence:
+  tracked_files:
+    - .gitignore
+    - README.md
+    - index.html
+    - mapa-money/privacy/index.html
+    - mapa-money/support/index.html
+    - styles.css
+  package_manifests_on_origin_main: 0
+  workflow_files_on_origin_main: 0
+
+scanners:
+  gitleaks: 8.30.1
+  gitleaks_history: no leaks in 4 commits at the adoption base
+  osv_scanner: not_applicable_no_lockfile_or_pinned_manifest
+  trivy: not_applicable_no_docker_or_infrastructure_files
+  syft: not_applicable_no_container_or_release_artifact
+  semgrep: unable_to_verify_binary_not_installed
+  semgrep_rules: no HTML or CSS coverage in the MaPa ruleset
+  builtin_innerHTML: no matches in tracked HTML
+
+standards_sync:
+  command: sync_security_standards.py --allow-major
+  verify: passed
+  version_marker: .agents/common/.security-standards-version
+  common_files_hand_edited: false
+
+agents_md: absent_on_origin_main
+play_release_wording: not_added
+notes: >
+  Applicable work is the synced v2.0.0 common files, the public
+  intellectual-property class, and a secret scan. No lockfile, release
+  build, store policy, or GitHub Actions workflow was created. No
+  confirmed vulnerability was identified. Semgrep remains UNABLE TO VERIFY.
+  Vulnerability response targets were not scheduled because no confirmed
+  finding is open.
